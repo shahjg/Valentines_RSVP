@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's Day RSVP 💕</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Quicksand', cursive;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    function ValentinesInvite() {
+      const [accepted, setAccepted] = useState(false);
+      const [noButtonPosition, setNoButtonPosition] = useState({ x: 0, y: 0 });
+      const noButtonRef = useRef(null);
+
+      const handleMouseMove = (e) => {
+        if (noButtonRef.current && !accepted) {
+          const button = noButtonRef.current;
+          const buttonRect = button.getBoundingClientRect();
+          const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+          const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+          
+          const distanceX = e.clientX - buttonCenterX;
+          const distanceY = e.clientY - buttonCenterY;
+          const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+          
+          if (distance < 150) {
+            const angle = Math.atan2(distanceY, distanceX);
+            const moveDistance = 150 - distance;
+            setNoButtonPosition({
+              x: noButtonPosition.x - Math.cos(angle) * moveDistance * 0.5,
+              y: noButtonPosition.y - Math.sin(angle) * moveDistance * 0.5
+            });
+          }
+        }
+      };
+
+      useEffect(() => {
+        window.addEventListener('mousemove', handleMouseMove);
+        return () => window.removeEventListener('mousemove', handleMouseMove);
+      }, [noButtonPosition, accepted]);
+
+      if (accepted) {
+        return (
+          <div style={styles.scheduleContainer}>
+            <div style={styles.heartsBg}></div>
+            <div style={styles.floatingSparkles}>
+              {[...Array(20)].map((_, i) => (
+                <div key={i} style={{
+                  ...styles.sparkle,
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 3}s`
+                }}>✨</div>
+              ))}
+            </div>
+            <div style={styles.scheduleContent}>
+              <div style={styles.cuteHeader}>
+                <span style={styles.heartDecoration}>💕</span>
+                <h1 style={styles.scheduleH1}>February 4th, 2026</h1>
+                <span style={styles.heartDecoration}>💕</span>
+              </div>
+              <h2 style={styles.scheduleH2}>Our Perfect Day Together</h2>
+              
+              <div style={styles.timeline}>
+                {[
+                  { time: "11:30 AM", activity: "Pick up Shah 🚗", delay: 0.1 },
+                  { time: "12:00 PM", activity: "Hair appointment 💇‍♀️", delay: 0.2 },
+                  { time: "2:00 PM", activity: "Bowling 🎳", delay: 0.3 },
+                  { time: "4:00 PM", activity: "Bianco's (To be Confirmed) 🍝", delay: 0.4 },
+                  { time: "5:00 PM", activity: "Sweet treat 🍰", delay: 0.5 },
+                  { time: "5:45 PM", activity: "Head to Shah's house, drive separately to Wetaskiwin 🚙", delay: 0.6 },
+                  { time: "6:45 PM", activity: "Arrive in Wetaskiwin 🏡", delay: 0.7 },
+                  { time: "7:00 PM", activity: "Surprise Gift 🎁✨", delay: 0.8 },
+                  { time: "9:00 PM", activity: "Wolf Among Us 🎮", delay: 0.9 },
+                  { time: "10:00 PM", activity: "Freaky time 😏💋", delay: 1.0 },
+                  { time: "11:00 PM", activity: "Nap time 😴", delay: 1.1 },
+                  { time: "Night", activity: "Shah leaves, sweetest dreams 💤💕", delay: 1.2, last: true }
+                ].map((item, index) => (
+                  <div key={index} style={{
+                    ...styles.timelineItem,
+                    animationDelay: `${item.delay}s`
+                  }}>
+                    <div style={{
+                      ...styles.timelineDot,
+                      background: item.last ? '#FFD700' : '#FFB6C1'
+                    }}></div>
+                    <div style={styles.timeText}>{item.time}</div>
+                    <div style={styles.activityText}>{item.activity}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={styles.footerMsg}>
+                Can't wait to spend this day with you! 💕✨
+              </div>
+            </div>
+
+            <style>{scheduleStyles}</style>
+          </div>
+        );
+      }
+
+      return (
+        <div style={styles.inviteContainer}>
+          <div style={styles.floatingHearts}>
+            {[...Array(20)].map((_, i) => (
+              <div key={i} style={{
+                ...styles.heart,
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 10}s`,
+                fontSize: `${25 + Math.random() * 15}px`
+              }}>
+                ♥
+              </div>
+            ))}
+          </div>
+
+          <div style={styles.content}>
+            <div style={styles.dogContainer}>
+              <div style={styles.dogIllustration}>
+                <div style={styles.dogHead}>
+                  <div style={{...styles.ear, ...styles.earLeft}}></div>
+                  <div style={{...styles.ear, ...styles.earRight}}></div>
+                  <div style={styles.face}>
+                    <div style={styles.whitePatch}></div>
+                    <div style={styles.eyes}>
+                      <div style={styles.eye}>
+                        <div style={styles.pupil}></div>
+                      </div>
+                      <div style={styles.eye}>
+                        <div style={styles.pupil}></div>
+                      </div>
+                    </div>
+                    <div style={styles.snout}>
+                      <div style={styles.nose}></div>
+                      <div style={styles.mouth}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div style={styles.speechBubble}>
+                <div style={styles.speechArrow}></div>
+                <div style={styles.speechArrowInner}></div>
+                <p style={styles.speechText}>My name is August and you should say yes! 🐾</p>
+              </div>
+            </div>
+
+            <h1 style={styles.title}>Early Valentine's Day Date RSVP</h1>
+            <h2 style={styles.subtitle}>February 4th, 2026</h2>
+            
+            <div style={styles.question}>Will you be my Valentine? 💕</div>
+
+            <div style={styles.buttons}>
+              <button 
+                style={styles.yesButton}
+                onClick={() => setAccepted(true)}
+                onMouseEnter={(e) => e.target.style.transform = 'scale(1.15)'}
+                onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+              >
+                Yes! ♥
+              </button>
+              
+              <button 
+                ref={noButtonRef}
+                style={{
+                  ...styles.noButton,
+                  transform: `translate(${noButtonPosition.x}px, ${noButtonPosition.y}px)`,
+                  transition: 'transform 0.2s ease-out'
+                }}
+              >
+                No
+              </button>
+            </div>
+          </div>
+
+          <style>{inviteStyles}</style>
+        </div>
+      );
+    }
+
+    const styles = {
+      inviteContainer: {
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #FFF0F5 0%, #FFE4E9 50%, #FFD4E0 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px',
+        position: 'relative',
+        overflow: 'hidden'
+      },
+      floatingHearts: {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: 0
+      },
+      heart: {
+        position: 'absolute',
+        color: 'rgba(255, 182, 193, 0.5)',
+        animation: 'rise 12s infinite ease-in',
+        pointerEvents: 'none'
+      },
+      content: {
+        background: 'rgba(255, 255, 255, 0.98)',
+        padding: '60px 50px',
+        borderRadius: '40px',
+        boxShadow: '0 20px 60px rgba(255, 192, 203, 0.3)',
+        textAlign: 'center',
+        maxWidth: '600px',
+        width: '100%',
+        position: 'relative',
+        zIndex: 1,
+        animation: 'fadeInScale 0.8s ease-out',
+        border: '3px solid rgba(255, 182, 193, 0.3)'
+      },
+      dogContainer: {
+        position: 'relative',
+        marginBottom: '30px',
+        display: 'inline-block'
+      },
+      dogIllustration: {
+        width: '200px',
+        height: '200px',
+        position: 'relative',
+        margin: '0 auto',
+        animation: 'gentleBounce 3s infinite ease-in-out'
+      },
+      dogHead: {
+        width: '160px',
+        height: '180px',
+        background: 'linear-gradient(135deg, #E89B5B 0%, #D4844A 100%)',
+        borderRadius: '50% 50% 45% 45%',
+        position: 'absolute',
+        top: '10px',
+        left: '20px',
+        boxShadow: '0 8px 20px rgba(0, 0, 0, 0.15)'
+      },
+      ear: {
+        position: 'absolute',
+        width: '60px',
+        height: '80px',
+        background: 'linear-gradient(135deg, #D4844A 0%, #C4743A 100%)',
+        borderRadius: '50% 50% 50% 0',
+        top: '-10px'
+      },
+      earLeft: {
+        left: '5px',
+        transform: 'rotate(-25deg)'
+      },
+      earRight: {
+        right: '5px',
+        transform: 'rotate(25deg) scaleX(-1)'
+      },
+      face: {
+        position: 'relative',
+        width: '100%',
+        height: '100%'
+      },
+      whitePatch: {
+        position: 'absolute',
+        width: '70px',
+        height: '90px',
+        background: 'white',
+        borderRadius: '50%',
+        top: '60px',
+        left: '45px',
+        zIndex: 1
+      },
+      eyes: {
+        position: 'absolute',
+        top: '60px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '100px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        zIndex: 2
+      },
+      eye: {
+        width: '28px',
+        height: '28px',
+        background: 'white',
+        borderRadius: '50%',
+        border: '3px solid #333',
+        position: 'relative',
+        animation: 'blink 4s infinite'
+      },
+      pupil: {
+        width: '12px',
+        height: '12px',
+        background: '#333',
+        borderRadius: '50%',
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)'
+      },
+      snout: {
+        position: 'absolute',
+        width: '80px',
+        height: '50px',
+        background: 'linear-gradient(135deg, #D4844A 0%, #C4743A 100%)',
+        borderRadius: '50%',
+        bottom: '30px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 2
+      },
+      nose: {
+        width: '25px',
+        height: '20px',
+        background: '#333',
+        borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+        position: 'absolute',
+        top: '5px',
+        left: '50%',
+        transform: 'translateX(-50%)'
+      },
+      mouth: {
+        width: '2px',
+        height: '15px',
+        background: '#333',
+        position: 'absolute',
+        top: '24px',
+        left: '50%',
+        transform: 'translateX(-50%)'
+      },
+      speechBubble: {
+        position: 'absolute',
+        bottom: '40px',
+        right: '-180px',
+        background: 'white',
+        padding: '15px 20px',
+        borderRadius: '20px',
+        border: '3px solid #FFB6C1',
+        boxShadow: '0 5px 15px rgba(255, 182, 193, 0.3)',
+        minWidth: '220px',
+        animation: 'popIn 1s ease-out 0.5s backwards'
+      },
+      speechArrow: {
+        position: 'absolute',
+        left: '-18px',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        width: 0,
+        height: 0,
+        borderStyle: 'solid',
+        borderWidth: '12px 18px 12px 0',
+        borderColor: 'transparent #FFB6C1 transparent transparent'
+      },
+      speechArrowInner: {
+        position: 'absolute',
+        left: '-12px',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        width: 0,
+        height: 0,
+        borderStyle: 'solid',
+        borderWidth: '9px 14px 9px 0',
+        borderColor: 'transparent white transparent transparent'
+      },
+      speechText: {
+        margin: 0,
+        color: '#FF69B4',
+        fontSize: '16px',
+        fontWeight: 'bold'
+      },
+      title: {
+        fontFamily: "'Comic Sans MS', 'Quicksand', cursive",
+        fontSize: '48px',
+        color: '#FF69B4',
+        margin: '30px 0 10px 0',
+        textShadow: '2px 2px 4px rgba(255, 182, 193, 0.3)',
+        fontWeight: 'bold'
+      },
+      subtitle: {
+        fontSize: '26px',
+        color: '#FFB6C1',
+        margin: '0 0 40px 0',
+        fontWeight: 'normal'
+      },
+      question: {
+        fontSize: '32px',
+        color: '#555',
+        marginBottom: '40px'
+      },
+      buttons: {
+        display: 'flex',
+        gap: '30px',
+        justifyContent: 'center',
+        alignItems: 'center',
+        position: 'relative',
+        minHeight: '120px'
+      },
+      yesButton: {
+        background: 'linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%)',
+        color: 'white',
+        border: 'none',
+        padding: '20px 50px',
+        fontSize: '28px',
+        borderRadius: '50px',
+        cursor: 'pointer',
+        fontFamily: "'Comic Sans MS', 'Quicksand', cursive",
+        fontWeight: 'bold',
+        boxShadow: '0 8px 25px rgba(255, 182, 193, 0.4)',
+        transition: 'all 0.3s ease',
+        position: 'relative',
+        zIndex: 2
+      },
+      noButton: {
+        background: 'linear-gradient(135deg, #E8E8E8 0%, #D0D0D0 100%)',
+        color: '#888',
+        border: 'none',
+        padding: '20px 50px',
+        fontSize: '28px',
+        borderRadius: '50px',
+        fontFamily: "'Comic Sans MS', 'Quicksand', cursive",
+        fontWeight: 'bold',
+        cursor: 'not-allowed',
+        opacity: 0.7,
+        position: 'absolute',
+        pointerEvents: 'none'
+      },
+      scheduleContainer: {
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #FFF0F5 0%, #FFE4E9 30%, #FFD4E0 60%, #FFDEE7 100%)',
+        padding: '40px 20px',
+        position: 'relative',
+        overflow: 'hidden'
+      },
+      floatingSparkles: {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: 0
+      },
+      sparkle: {
+        position: 'absolute',
+        fontSize: '20px',
+        animation: 'twinkle 3s infinite ease-in-out'
+      },
+      heartsBg: {
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: 0
+      },
+      scheduleContent: {
+        maxWidth: '600px',
+        margin: '0 auto',
+        background: 'rgba(255, 255, 255, 0.98)',
+        padding: '50px 40px',
+        borderRadius: '40px',
+        boxShadow: '0 20px 60px rgba(255, 192, 203, 0.3)',
+        position: 'relative',
+        zIndex: 1,
+        border: '3px solid rgba(255, 182, 193, 0.3)'
+      },
+      cuteHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '15px',
+        marginBottom: '10px'
+      },
+      heartDecoration: {
+        fontSize: '30px',
+        animation: 'heartbeat 1.5s infinite ease-in-out'
+      },
+      scheduleH1: {
+        fontFamily: "'Comic Sans MS', 'Quicksand', cursive",
+        fontSize: '44px',
+        color: '#FF69B4',
+        textAlign: 'center',
+        margin: 0,
+        textShadow: '2px 2px 4px rgba(255, 182, 193, 0.3)',
+        fontWeight: 'bold'
+      },
+      scheduleH2: {
+        fontFamily: "'Comic Sans MS', 'Quicksand', cursive",
+        fontSize: '24px',
+        color: '#FFB6C1',
+        textAlign: 'center',
+        margin: '0 0 40px 0',
+        fontWeight: 'normal'
+      },
+      timeline: {
+        position: 'relative',
+        paddingLeft: '40px'
+      },
+      timelineItem: {
+        position: 'relative',
+        marginBottom: '30px',
+        animation: 'slideIn 0.6s ease-out backwards'
+      },
+      timelineDot: {
+        position: 'absolute',
+        left: '-33px',
+        top: 0,
+        width: '20px',
+        height: '20px',
+        borderRadius: '50%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontSize: '10px',
+        zIndex: 1,
+        boxShadow: '0 2px 8px rgba(255, 182, 193, 0.4)'
+      },
+      timeText: {
+        fontWeight: 'bold',
+        color: '#FF69B4',
+        fontSize: '17px',
+        marginBottom: '5px'
+      },
+      activityText: {
+        color: '#666',
+        fontSize: '18px',
+        lineHeight: '1.5'
+      },
+      footerMsg: {
+        textAlign: 'center',
+        marginTop: '40px',
+        fontSize: '22px',
+        color: '#FF69B4',
+        fontWeight: 'bold'
+      }
+    };
+
+    const inviteStyles = `
+      @keyframes rise {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+      }
+      @keyframes fadeInScale {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes gentleBounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes blink {
+        0%, 96%, 100% { transform: scaleY(1); }
+        98% { transform: scaleY(0.1); }
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .mouth::before, .mouth::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 10px;
+        border: 2px solid #333;
+        border-top: none;
+        border-radius: 0 0 50% 50%;
+        top: 15px;
+      }
+      .mouth::before {
+        left: -20px;
+        border-right: none;
+      }
+      .mouth::after {
+        right: -20px;
+        border-left: none;
+      }
+    `;
+
+    const scheduleStyles = `
+      @keyframes float {
+        0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0; transform: scale(0.5); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+    `;
+
+    ReactDOM.render(<ValentinesInvite />, document.getElementById('root'));
+  </script>
+</body>
+</html>
